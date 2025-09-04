@@ -1,0 +1,84 @@
+.buttonAuthorContainer {
+  position: relative;
+  width: 100%;
+  min-height: 5vw; /* Set a minimum height for the container */
+}
+
+.button {
+  background-color: white;
+  border: 2px grey solid;
+  width: 100%;
+  height: 100%;
+  font-size: 12pt;
+  color: black;
+  border-radius: 5px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: opacity 0.3s ease-in-out; /* Added for smooth transition */
+  cursor: pointer; /* Added for better UX */
+}
+
+/* Make the button invisible on hover to reveal the author */
+.buttonAuthorContainer:hover .button {
+  opacity: 0;
+}
+
+.author {
+  background-color: white;
+  border: 2px grey solid;
+  width: 100%;
+  height: 100%; /* Make author fill the container */
+  font-size: 12pt;
+  color: black;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  position: absolute; /* Make author absolutely positioned */
+  top: 0;
+  left: 0;
+}
+
+.explanation,
+.quotes {
+  background-color: white;
+  border: 2px grey solid;
+  font-size: 12pt;
+  color: black;
+  border-radius: 5px;
+  width: 100%;
+  min-height: 18vh;
+  padding: 1rem;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+  display: flex;
+  flex-grow: 1;
+  text-align: center;
+  justify-content: center;
+}
+/* Explanation of the Changes:
+.buttonAuthorContainer:
+A min-height: 5vw; has been added. This establishes a consistent height for both the button and the author box that will be contained within it.
+.button:
+The min-height property was removed because its height is now set to 100% of the parent (.buttonAuthorContainer).
+A transition for the opacity property has been added to create a smooth fading effect when you hover over the button.
+A cursor: pointer; has been added to provide a visual cue that the element is clickable.
+.author:
+The position has been changed to absolute with top: 0 and left: 0. This takes it out of the normal document flow and positions it at the top-left corner of the .buttonAuthorContainer.
+height: 100% has been added to make it fill the container, ensuring it is the exact same size as the button.
+The min-height property was removed to avoid conflicting with the new height property.
+New Hover Effect Rule:
+A new rule, .buttonAuthorContainer:hover .button, was added to set the button's opacity to 0 when you hover over the container. This makes the button transparent, revealing the author box that is layered underneath it.
+By implementing these changes, the button and the author box will perfectly overlap, and hovering over the button will smoothly reveal the author's name. This approach also prevents any layout "spillage" because both elements are contained within the defined bounds of their parent container.
+28.0s
+Use Arrow Up and Arrow Down to select a turn, Enter to jump to it, and Escape to return to the chat.
+Start typing a prompt
+
+Run
+1 */
